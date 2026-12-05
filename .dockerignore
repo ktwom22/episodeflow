@@ -1,0 +1,32 @@
+# Secrets & local database
+.env
+*.db
+*.sqlite
+*.sqlite3
+
+# Python environments & caches
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDE & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Temporary uploads & test media
+uploads/*
+static/clips/*
+static/sources/*
+!uploads/.gitkeep
+!static/clips/.gitkeep
+!static/sources/.gitkeep

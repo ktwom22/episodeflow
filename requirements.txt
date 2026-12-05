@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-multipart
+jinja2
+python-dotenv
+openai
+pydantic
+stripe
+itsdangerous
+faster-whisper
+yt-dlp
+youtube-transcript-api
+psycopg[binary]

@@ -1,0 +1,17 @@
+.env
+*.db
+*.sqlite
+*.sqlite3
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+.DS_Store
+uploads/*
+static/clips/*
+static/sources/*
+!uploads/.gitkeep
+!static/clips/.gitkeep
+!static/sources/.gitkeep
