@@ -12,15 +12,18 @@ from itsdangerous import BadSignature, URLSafeTimedSerializer
 import stripe
 
 BASE_DIR = Path(__file__).resolve().parent
-load_dotenv(BASE_DIR / ".env", override=True)
+load_dotenv(BASE_DIR / ".env", override=False)
 
 DATA_DIR = Path(os.getenv("DATA_DIR", str(BASE_DIR)))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 DB_PATH = DATA_DIR / "episodeflow.db"
 
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
-USE_POSTGRES = DATABASE_URL.startswith(("postgres://", "postgresql://"))
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
+USE_POSTGRES = DATABASE_URL.startswith("postgresql://")
+print(f"[AUTH DB CONFIG] USE_POSTGRES={USE_POSTGRES} | HAS_DB_URL={bool(DATABASE_URL)}")
 if USE_POSTGRES:
     import psycopg
     from psycopg.rows import dict_row
